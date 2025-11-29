@@ -1,0 +1,417 @@
+.gameContainer {
+  background: linear-gradient(135deg, #0f0f1e 0%, #1a1a2e 100%);
+  height: 98vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-family: "Courier New", Courier, monospace;
+  overflow: hidden;
+  position: relative;
+}
+
+.gameContainer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 20% 50%, rgba(138, 43, 226, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(30, 144, 255, 0.1) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.gameContainer > * {
+  z-index: 1;
+}
+
+/* Start Screen */
+.startScreen {
+  text-align: center;
+}
+
+.startScreen h1 {
+  font-size: 3.5rem;
+  margin: 0 0 20px 0;
+  color: #00d4ff;
+  text-shadow: 0 0 20px rgba(0, 212, 255, 0.6), 0 0 40px rgba(138, 43, 226, 0.4);
+}
+
+.startScreen p {
+  font-size: 1.3rem;
+  color: #b0b0b0;
+  margin: 0 0 30px 0;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #8a2be2 0%, #1e90ff 100%);
+  border: 2px solid #00d4ff;
+  color: #fff;
+  padding: 12px 30px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: "Courier New", Courier, monospace;
+}
+
+.btn-primary:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.8);
+}
+
+/* End Screen */
+.endScreen {
+  text-align: center;
+}
+
+.endScreen h1 {
+  font-size: 3.5rem;
+  margin: 0 0 20px 0;
+  text-shadow: 0 0 20px rgba(0, 212, 255, 0.6);
+}
+
+.endScreen.victory h1 {
+  color: #00ff00;
+  text-shadow: 0 0 20px rgba(0, 255, 0, 0.8);
+}
+
+.endScreen.defeat h1 {
+  color: #ff4444;
+  text-shadow: 0 0 20px rgba(255, 68, 68, 0.8);
+}
+
+.endScreen p {
+  font-size: 1.2rem;
+  color: #b0b0b0;
+  margin: 0 0 30px 0;
+}
+
+/* Game Layout */
+.gameLayout {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 15px;
+  box-sizing: border-box;
+  gap: 10px;
+}
+
+.topRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 12px;
+  height: 25%;
+}
+
+.middleRow {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  min-height: 0;
+}
+
+.bottomRow {
+  height: 8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+/* Top Row Boxes */
+.enemyBox,
+.playerBox {
+  background: rgba(0, 0, 0, 0.4);
+  border: 2px solid #00d4ff;
+  border-radius: 8px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.enemyBox h3,
+.playerBox h3 {
+  margin: 0 0 8px 0;
+  font-size: 1.1rem;
+  color: #00d4ff;
+}
+
+.healthBar {
+  width: 100%;
+  height: 20px;
+  background: rgba(0, 0, 0, 0.6);
+  border: 1px solid #666;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 6px;
+}
+
+.healthBar .health {
+  height: 100%;
+  background: linear-gradient(90deg, #00ff00, #ffff00, #ff4444);
+  transition: width 0.4s ease;
+}
+
+.healthText {
+  font-size: 0.85rem;
+  margin: 4px 0;
+  color: #00d4ff;
+}
+
+.intent {
+  font-size: 0.9rem;
+  color: #ff6b6b;
+  font-weight: bold;
+  margin: 6px 0 0 0;
+}
+
+.damageBlock {
+  display: flex;
+  gap: 8px;
+  justify-content: space-around;
+  font-size: 0.95rem;
+  font-weight: bold;
+}
+
+.damageBlock .dmg {
+  color: #ff6b6b;
+}
+
+.damageBlock .blk {
+  color: #51cf66;
+}
+
+/* Stats Box */
+.statsBox {
+  background: rgba(0, 0, 0, 0.4);
+  border: 2px solid #00d4ff;
+  border-radius: 8px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  align-items: center;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.stat .label {
+  font-size: 0.85rem;
+  color: #b0b0b0;
+}
+
+.stat .value {
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: #00d4ff;
+}
+
+/* Hand Section */
+.handBox {
+  background: rgba(0, 0, 0, 0.4);
+  border: 2px solid #00d4ff;
+  border-radius: 8px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  width: 90%;
+  max-width: 1000px;
+  height: 100%;
+}
+
+.handLabel {
+  margin: 0 0 8px 0;
+  font-size: 0.9rem;
+  color: #00d4ff;
+}
+
+.handCards {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  flex: 1;
+  overflow-y: auto;
+  align-content: flex-start;
+  padding-right: 4px;
+}
+
+.handCards::-webkit-scrollbar {
+  width: 6px;
+}
+
+.handCards::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 3px;
+}
+
+.handCards::-webkit-scrollbar-thumb {
+  background: #00d4ff;
+  border-radius: 3px;
+}
+
+/* Card Styling */
+.card {
+  background: linear-gradient(135deg, #1a1a2e 0%, #0f3460 100%);
+  border: 2px solid #00d4ff;
+  border-radius: 6px;
+  padding: 8px;
+  min-width: 90px;
+  height: 110px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  color: #fff;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.card:hover:not(.disabled) {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 20px rgba(0, 212, 255, 0.5);
+  border-color: #00ffff;
+}
+
+.card.disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  border-color: #666;
+}
+
+.card.attack {
+  border-color: #ff6b6b;
+}
+
+.card.attack:hover:not(.disabled) {
+  box-shadow: 0 6px 20px rgba(255, 107, 107, 0.5);
+  border-color: #ff9999;
+}
+
+.card.defense {
+  border-color: #51cf66;
+}
+
+.card.defense:hover:not(.disabled) {
+  box-shadow: 0 6px 20px rgba(81, 207, 102, 0.5);
+  border-color: #7fd97f;
+}
+
+.cardEmoji {
+  font-size: 1.8rem;
+}
+
+.cardName {
+  font-size: 0.75rem;
+  font-weight: bold;
+  text-align: center;
+  line-height: 1.1;
+}
+
+.cardValue {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #ffff00;
+}
+
+.cardCost {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  background: #ffff00;
+  color: #000;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: bold;
+}
+
+/* Bottom Row */
+.energyBox {
+  background: rgba(0, 0, 0, 0.4);
+  border: 2px solid #00d4ff;
+  border-radius: 6px;
+  padding: 8px 15px;
+  font-size: 1rem;
+  font-weight: bold;
+  color: #00d4ff;
+}
+
+.energyValue {
+  color: #ffff00;
+  font-weight: bold;
+}
+
+.endTurnBtn {
+  background: linear-gradient(135deg, #8a2be2 0%, #1e90ff 100%);
+  border: 2px solid #00d4ff;
+  color: #fff;
+  padding: 8px 20px;
+  font-size: 1rem;
+  font-weight: bold;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: "Courier New", Courier, monospace;
+  flex: 1;
+  max-width: 200px;
+}
+
+.endTurnBtn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px rgba(0, 255, 0, 0.7);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .gameLayout {
+    padding: 10px;
+    gap: 8px;
+  }
+
+  .card {
+    min-width: 80px;
+    height: 100px;
+    padding: 6px;
+  }
+
+  .cardEmoji {
+    font-size: 1.5rem;
+  }
+
+  .cardName {
+    font-size: 0.7rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .topRow {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+
+  .card {
+    min-width: 75px;
+    height: 95px;
+  }
+
+  .startScreen h1 {
+    font-size: 2.5rem;
+  }
+}
