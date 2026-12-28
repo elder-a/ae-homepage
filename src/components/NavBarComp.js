@@ -20,8 +20,8 @@ function NavBarComp() {
               <Nav.Link href="/experiences">Experiences</Nav.Link>
               <Nav.Link href="/projects">Projects</Nav.Link>
               <Nav.Link href="/updates">Updates</Nav.Link>
-              <Nav.Link href="/deckgame">Mage_Duel</Nav.Link>
               <Nav.Link href="/WordScore">Word_Score</Nav.Link>
+              <Nav.Link href="/YoursToDiscover">Yours_To_Discover</Nav.Link>
               <Nav.Link href="/contact">Contact</Nav.Link>
             </Nav>
             <a href="https://www.linkedin.com/in/andrew-william-elder/">

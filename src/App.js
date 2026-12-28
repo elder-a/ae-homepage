@@ -11,7 +11,7 @@ import Projects from "./components/Projects";
 import Contact from "./components/Contact";
 import Wock from "./components/Wock";
 import Scrapple from "./components/Scrapple";
-import DeckGame from "./components/DeckGame";
+import MuskokaKrillion from "./components/DeckGame";
 
 export default function App() {
   return (
@@ -26,7 +26,7 @@ export default function App() {
             <Route path="contact" element={<Contact />} />
             <Route path="wock" element={<Wock />} />
             <Route path="WordScore" element={<Scrapple />} />
-            <Route path="deckgame" element={<DeckGame />} />
+            <Route path="YoursToDiscover" element={<MuskokaKrillion />} />
             <Route path="*" element={<Landing />} />
           </Routes>
         </BrowserRouter>
